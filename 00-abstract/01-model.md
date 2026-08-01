@@ -4,13 +4,15 @@ The interaction model is the solution.
 
 A program that touches the world needs two things: a name for what it touches, and a description of what it does with it.
 
-- **Ref** - a pointer to a resource: a db row, a config key, a file path, an api endpoint, an in-memory slot. Carries the address, not the value at the address.
+## Atoms
+
+- **Ref** - a pointer to a resource: a kv slot, db row, a file path, an in-memory slot, a config key. Carries the address, not the value at the address.
 - **Interaction** - what a program does with Refs (and with other Interactions): read, write, compute, branch, iterate, compose.
 
 Two citizens. In the interaction model every element is either a Ref or an Interaction. Every touch of the world goes through a Ref - the Ref is the handle. An Interaction is everything else: composition, control flow, computation.
 
-```
-Store(                              # Interaction (write)
+```text
+Set(                                # Interaction (write)
     Ref("orders.total"),            #   Ref (the address)
     Add(                            #   Interaction (compute)
         Ref("orders.total"),
@@ -30,8 +32,8 @@ A program names Refs symbolically and composes them with Interactions. It runs a
 
 Refs name, Interactions describe, Fabrics execute.
 
-```
-program = Store(Ref("counter"), Add(Ref("counter"), 1))
+```text
+program = Set(Ref("counter"), Add(Ref("counter"), 1))
 ctx     = { "counter": 41 }       # binds Ref("counter") to an in-memory fabric
 
 evaluate(program, ctx)
@@ -40,6 +42,16 @@ evaluate(program, ctx)
 
 The program is the Interaction; the world is in the Context.
 
-## Use case
+## Purpose
 
-Mutation of the Context is the core dimension. If a program doesn't mutate the Context, it is not the concern of this model. A program's single and primary purpose is Context mutation.
+A program's single purpose is to update the Context.
+
+```
+Context v0
+  →
+program
+  →
+Context v1
+```
+
+`v1 ≠ v0`. If the Context doesn't change, the program has no reason to run.
