@@ -11,7 +11,7 @@ Cheatsheet for the atom kinds. Tables only.
 
 ## Interaction sub-kinds
 
-Effects are attributed via Ref-child slot annotations on parent atoms (see [effects](../04-attributes/02-effects.md)). "Contributes" = what an atom of this kind contributes through its own slots; subtree set unions contributions across descendants.
+Mutation is attributed via Ref-child slot annotations on parent atoms. "Contributes" = what an atom of this kind contributes through its own slots; subtree set unions contributions across descendants.
 
 | Kind    | Contributes        | Yields           | Children                                          |
 | ------- | ------------------ | ---------------- | ------------------------------------------------- |

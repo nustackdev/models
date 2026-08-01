@@ -1,6 +1,6 @@
-# 03 - Atoms
+# 02 - Atoms
 
-The atom kinds made concrete. Each doc deep-dives one atom kind: own effects, accepted child slots, sub-shapes, examples.
+The atom kinds made concrete. Each doc deep-dives one atom kind: own mutation, accepted child slots, sub-shapes, examples.
 
 ## Docs
 
@@ -11,3 +11,4 @@ The atom kinds made concrete. Each doc deep-dives one atom kind: own effects, ac
 4. [04-action.md](04-action.md) - dual-citizen atom: mutates Context and yields. ScalarAction (`Pop`, `Swap`, `Create`) and StreamAction (`Drain`, `DeleteReturning`).
 5. [05-flow.md](05-flow.md) - Command-composing atom: Strategy and Control sub-shapes.
 6. [06-span.md](06-span.md) - transparent Interaction sub-kind: Bracket (`Snapshot`, `Transaction`) and Policy (`Retry`, `TryCatch`).
+7. [07-form.md](07-form.md) - typed surface over Refs and value-nodes, gated by the observability matrix.

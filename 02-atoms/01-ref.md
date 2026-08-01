@@ -32,7 +32,7 @@ This is the only construction-time annotation in the model. We accept it as the 
 ## Properties
 
 - **Own effects:** none on a leaf Ref. A Ref with Ref children (dynamic resolution) picks up composition-time READ tuples on its own edge for each Ref child. No class-time effects ever - the kind declares nothing.
-- **Children:** Query-shaped slots for dynamic key parts, evaluated as values. Queries go in directly; Refs go in via the dual role (binds in read role). A navigated Ref also holds its parent in a structural slot (`children[0]`), resolved into an address rather than read - see [Shapes](../08-domains/00-shapes.md). No Commands or Flows - producing an address must not transform Context.
+- **Children:** Query-shaped slots for dynamic key parts, evaluated as values. Queries go in directly; Refs go in via the dual role (binds in read role). A navigated Ref also holds its parent in a structural slot (`children[0]`), resolved into an address rather than read - see [Shapes](../04-domains/00-shapes.md). No Commands or Flows - producing an address must not transform Context.
 - **Yields:** the address, or the value at the address. The parent's slot decides. See slot roles below.
 
 ## Slot roles
