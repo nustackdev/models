@@ -38,7 +38,7 @@ So `Int(5) + 10`, `Str("hi").upper()`, and `List([1,2,3]).pop()` (degrades to a 
 
 **Ref-node** - the *full* face: Query + Command + Action. A Ref is an address, so a mutation lands. `list_ref.append(value)`, `list_ref.pop()`, and `counter.set(0)` are all reachable.
 
-This is the [observability](../01-nu/02-observability.md) matrix resurfacing one layer up: the Form gate is the same value-node-versus-Ref split, applied to which methods a wrapper may expose.
+This is the [observability](../01-foundations/02-mutation.md) matrix resurfacing one layer up: the Form gate is the same value-node-versus-Ref split, applied to which methods a wrapper may expose.
 
 ## No mutable/immutable axis in core
 

@@ -61,4 +61,4 @@ Computation composes naturally as functional expressions. Q is the algebraic bac
 
 ## Bare verb vs `*Do`
 
-`ForEach`, `If`, `Map` are Queries (yield values, compose like expressions). The `*Do` variants (`ForEachDo`, `IfDo`) are Flows that compose Commands. Same author intent, different algebras. See [03-kinds](../01-nu/03-kinds.md) for the convention.
+`ForEach`, `If`, `Map` are Queries (yield values, compose like expressions). The `*Do` variants (`ForEachDo`, `IfDo`) are Flows that compose Commands. Same author intent, different algebras. See [kinds](../01-foundations/04-kinds.md) for the convention.

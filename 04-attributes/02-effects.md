@@ -67,7 +67,7 @@ A mutation lands only through a Ref. A mutation slot filled by a non-Ref - *addr
 - **Command** (VOID, no yield) -> nothing observable remains -> **INVALID**. It *voids*.
 - **Action** (yields) -> the mutate half evaporates, the yield survives -> **degrades to Query**. A ScalarAction degrades to a ScalarQuery, a StreamAction to a StreamQuery.
 
-`Store(Literal([1,2,3]), Literal(4))` voids; `Pop(Literal([1,2,3]))` degrades to a Query yielding `3`. See [observability](../01-nu/02-observability.md).
+`Store(Literal([1,2,3]), Literal(4))` voids; `Pop(Literal([1,2,3]))` degrades to a Query yielding `3`. See [observability](../01-foundations/02-mutation.md).
 
 ## Examples
 
@@ -115,6 +115,6 @@ Effects propagate, they don't migrate: the WRITE belongs to `Store`, not to its 
 
 ## What it buys
 
-- **Observability** - non-return-value subtree is observable iff `composition_effects` contains a WRITE tuple. No WRITE and no return value -> non-observable. (See [observability](../01-nu/02-observability.md).)
+- **Observability** - non-return-value subtree is observable iff `composition_effects` contains a WRITE tuple. No WRITE and no return value -> non-observable. (See [observability](../01-foundations/02-mutation.md).)
 - **Independence** - two subtrees are independent iff their `composition_effects` share no Ref's fabric. Independent subtrees can be reordered or run in parallel. (Detailed in [01-algebra](01-algebra.md).)
 - **Purity** - empty `composition_effects` means the subtree never touches Context. Safe to cache, fold, eliminate.

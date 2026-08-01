@@ -1,19 +1,19 @@
 # Kinds
 
-[Observability](02-observability.md) gives two atom-level paths: **mutate** Context, or **yield** a value into a mutating chain. The kinds enumerate the atom roles Nu provides along those paths, plus the composition glue that ties mutating atoms into larger programs.
+The atom roles Nu provides. Each kind is a point in the two-dimensional space of [mutation](02-mutation.md) and [cardinality](03-cardinality.md), plus the composition glue that ties mutating atoms into larger programs.
 
-Nu has six kinds:
+| Kind             | Mutates Context | Yields          | Cardinality   | Role                               |
+| ---------------- | --------------- | --------------- | ------------- | ---------------------------------- |
+| **Ref**          | no (own)        | address / value | SCALAR        | address atom; only path to Context |
+| **ScalarQuery**  | no              | one value       | SCALAR        | pure value producer                |
+| **StreamQuery**  | no              | many values     | STREAM        | pure stream producer               |
+| **Command**      | yes             | nothing         | VOID          | pure mutator                       |
+| **ScalarAction** | yes             | one value       | SCALAR        | mutates and yields one             |
+| **StreamAction** | yes             | many values     | STREAM        | mutates and yields many            |
+| **Flow**         | no (own)        | nothing         | VOID          | composes mutating children         |
+| **Span**         | transparent     | transparent     | TRANSPARENT   | cross-cutting wrapper              |
 
-| Kind        | Mutates Context | Yields a value      | Role                               |
-| ----------- | --------------- | ------------------- | ---------------------------------- |
-| **Ref**     | no (own)        | yes (address/value) | address atom; only path to Context |
-| **Query**   | no              | yes                 | pure value producer                |
-| **Command** | yes             | no                  | pure mutator                       |
-| **Action**  | yes             | yes                 | dual citizen; mutates and yields   |
-| **Flow**    | no (own)        | no                  | composes mutating children         |
-| **Span**    | transparent     | transparent         | cross-cutting wrapper              |
-
-Deep dives per kind live in [../02-atoms/](../02-atoms/index.md). This doc is the high-level breakdown and the composition rules between kinds.
+Deep dives per kind come later. This doc is the high-level breakdown and the composition rules between kinds.
 
 ## Ref
 
@@ -24,13 +24,15 @@ A name for a location. The only atom that touches Context. Two roles in one:
 
 Examples: `user_ref`, `config["theme"]`, `counter`, `orders[i]`.
 
-Refs are the seam. Every READ, WRITE in a Nu program happens at a Ref. No Refs in a subtree, no effects in the subtree.
+Refs are the seam. Every READ, WRITE in a Nu program happens at a Ref. No Refs in a subtree, no mutation in the subtree.
 
 ## Query
 
 An atom that yields a value and never mutates Context on its own (its subtree may still mutate via Action descendants). Pure expression-level work: arithmetic, comparison, projection, iteration that produces values.
 
-Examples: `Add(a, b)`, `Eq(x, y)`, `Map(items, f)`, `Literal(5)`.
+Splits on cardinality: a **ScalarQuery** yields one value, a **StreamQuery** yields many.
+
+Examples: `Add(a, b)`, `Eq(x, y)` (ScalarQuery); `ItemsOf(coll_ref)`, `Map(items, f)` (StreamQuery).
 
 ## Command
 
@@ -42,11 +44,11 @@ Examples: `Store(ref, value)`, `Copy(src, dst)`, `Append(list_ref, item)`, `Dele
 
 An atom that mutates Context **and** yields a value. The deliberate hybrid: real-world operations that atomically write and return (pop, swap, INSERT...RETURNING, POST /resource → id).
 
-Examples: `Pop(list_ref)`, `Swap(ref, new_value)`, `Take(stream_ref)`, `Create(collection_ref, payload)`.
+Like Query, Action splits on cardinality: a **ScalarAction** mutates and yields one value, a **StreamAction** mutates and yields many (`Drain` a queue, `DELETE ... RETURNING` over a predicate).
+
+Examples: `Pop(list_ref)`, `Swap(ref, new_value)`, `Create(collection_ref, payload)` (ScalarAction); `Drain(queue_ref)` (StreamAction).
 
 Action exists because modelling these as Command-then-Query would lose atomicity. One syscall, one transaction, one network roundtrip becomes two unrelated steps.
-
-Like Query, Action splits on cardinality: a **ScalarAction** mutates and yields one value, a **StreamAction** mutates and yields many (`Drain` a queue, `DELETE ... RETURNING` over a predicate). The atom deep dive is in [../02-atoms/04-action.md](../02-atoms/04-action.md).
 
 ## Flow
 
@@ -54,7 +56,7 @@ An atom that composes mutating children into a larger mutation-shaped program. Y
 
 Examples: `Sequential(c1, c2, ...)`, `IfDo(cond, body)`, `ForEachDo(items, body)`, `Parallel(c1, c2)`.
 
-Flow's child should contain mutating atom, otherwise it is meaningless (yields nothing, no mutation downstream -> no observability).
+Flow's child should contain a mutating atom, otherwise it is meaningless (yields nothing, no mutation downstream -> no observability).
 
 ## Span
 
@@ -80,7 +82,7 @@ Rows are parents, columns are children. Cells: ✓ accepted, ✗ rejected.
 
 ### One rule decides every cell
 
-The cells are applications of [observability](02-observability.md). Examples:
+The cells are applications of [mutation](02-mutation.md). Examples:
 
 - A yielding parent (Q / A) must ride a mutating ancestor chain - so its slots feed that chain, and a child that doesn't yield has nothing to feed.
 - A non-yielding parent (Flow) draws its observability from the subtree - so its body slot must hold a mutator.

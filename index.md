@@ -5,7 +5,7 @@ The Nu programming model. Layered docs from abstract motivation down to concrete
 ## Layers
 
 - [00-abstract/](00-abstract/index.md) - high-level intro: motivation, two citizens, context.
-- [01-nu/](01-nu/index.md) - Nu as an implementation of the interaction model: atom vs composition, observability, kinds.
+- [01-foundations/](01-foundations/index.md) - Nu's core distinctions: atom vs composition, observability, kinds.
 - [02-atoms/](02-atoms/index.md) - the Nu kinds made concrete: Ref, Query, Command, Flow, Span.
 - [03-structural/](03-structural/index.md) - structural layer over the model: Forms (typed values).
 - [04-attributes/](04-attributes/index.md) - attributes on a Term: algebra, effects, eval modes, cardinality, exec order.

@@ -17,7 +17,7 @@ Each is declared by the kind - `Add` is commutative, `Append` is not idempotent.
 ## Independence and Parallelism
 
 Two subtrees are **independent** when neither produces an observable change the other consumes - their effects touch disjoint fabrics.
-Independence rests on the observability phenomenon from [01-nu/02-observability.md](../01-nu/02-observability.md).
+Independence rests on the observability phenomenon from [01-foundations/02-mutation.md](../01-foundations/02-mutation.md).
 
 They are the real basis of parallelism: children that are independent and commutative can be parallellized, so parallelism could be inferred from them.
 The model doesn't do that yet - a kind declares `exec_order` directly. That may change later.
