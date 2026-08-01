@@ -1,4 +1,4 @@
-# The interaction model
+# The Interaction Model
 
 A program is an **Interaction** tree over **Refs**. Refs name locations in the world; Interactions describe what to do with them - read, write, compute, branch, iterate, compose. The tree runs against a **Context** that binds each Ref to a **Fabric** (kv, filesystem, http, browser, ...) and executes there.
 
