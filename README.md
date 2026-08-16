@@ -3,30 +3,21 @@
 A program is an **Interaction** tree over **Refs**. Refs name locations in the world; Interactions describe what to do with them - read, write, compute, branch, iterate, compose. The tree runs against a **Context** that binds each Ref to a **Fabric** (kv, filesystem, http, browser, ...) and executes there.
 
 ```text
-# --- state ------------------------------------
-Counter(Shape):
-    val: v.IntRef                                # ← kv storage
-
-# --- ui ---------------------------------------
-Dashboard(ui.Page):
-    count: ui.TextRef                            # ← refs as widgets
-
-# --- app --------------------------------------
-app = Parallel(                                  # ← two flows in parallel
-    ForeverDo(                                   #   ├─ loop forever
-        Counter.val.inc()                        #   │  ├─ add 1 to state
-        >> Delay(1.0)                            #   │  └─ delay 1 second
-    ),
-    ReactForever(                                #   └─ react to changes
-        Counter.val.on_change(),                 #      ├─ which ref
-        Dashboard.count.set(Counter.val),        #      └─ update ui state
-    ),
-)
-
-# --- context (fabrics) ---
-#   Counter.val     →  kv storage    (val = 42, persisted)
-#   Dashboard.count →  browser tab   (nu://dashboard renders 42)
+program
+├─ Parallel                                  # Flow · strategy
+│  ├─ ForeverDo                              # Flow · control
+│  │  └─ Sequential                          # Flow · strategy
+│  │     ├─ Increment(Counter.val)           # Command → Ref(WRITE)
+│  │     └─ Delay(1.0)                       # Query
+│  └─ ReactForever                           # Flow · control
+│     ├─ Counter.val.on_change               # StreamQuery
+│     └─ Set(Dashboard.count, Counter.val)   # Command → Ref(WRITE)
+└─ context
+   ├─ Counter.val      → kv fabric
+   └─ Dashboard.count  → ui fabric
 ```
+
+The spec is language-agnostic — no host-language syntax appears in it. Nu is one implementation, in Python. Others can bind the same tree to any language.
 
 ## Layers
 
