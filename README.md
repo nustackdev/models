@@ -1,4 +1,4 @@
-# The Interaction Model
+# The interaction model
 
 A program is an **Interaction** tree over **Refs**. Refs name locations in the world; Interactions describe what to do with them - read, write, compute, branch, iterate, compose. The tree runs against a **Context** that binds each Ref to a **Fabric** (kv, filesystem, http, browser, ...) and executes there.
 
@@ -17,7 +17,7 @@ program
    └─ Dashboard.count  → ui fabric
 ```
 
-The spec is language-agnostic — no host-language syntax appears in it. Nu is one implementation, in Python. Others can bind the same tree to any language.
+The spec is language-agnostic: no host-language syntax appears in it. nu is one implementation, in Python. Others can bind the same tree to any language.
 
 ## Layers
 
