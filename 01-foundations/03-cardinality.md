@@ -25,4 +25,25 @@ Refs are `SCALAR` (one address, one value). Commands and Flows are `VOID` (no yi
 
 ## Consequence
 
-A scalar consumer can't honestly accept a stream producer - there's no canonical reduction (first? last? sum? collect?). The choice belongs to the consumer, named explicitly (`First`, `Collect`, `Reduce(op, init)`). Full composition matrix and reduction laws come later.
+A scalar consumer can't honestly accept a stream producer - there's no canonical reduction (first? last? sum? collect?). The choice belongs to the consumer, named explicitly: a reduction.
+
+## Reduction
+
+Cardinality is what an atom yields. Reduction is what one slot takes: a consumer names one **reduction slot** that takes a stream; its other slots take one value.
+
+A slot role, not a kind. Any kind yielding one value or nothing can reduce, keeping its own mutation and yield:
+
+| Reduction        | Kind         | Example                                  |
+| ---------------- | ------------ | ---------------------------------------- |
+| QueryReduction   | ScalarQuery  | `First`, `Collect`, `Reduce(op, init)`   |
+| ActionReduction  | ScalarAction | `PutStream(store, stream)` -> id         |
+| CommandReduction | Command      | `AppendAll(list_ref, stream)`            |
+
+An ActionReduction is one write fed many values - the input-side twin of StreamAction's one write yielding many (`INSERT ... SELECT` vs `DELETE ... RETURNING`). N separate writes would lose the same atomicity.
+
+Laws:
+
+- a stream child outside a reduction slot is refused;
+- a reduction slot holding a scalar is refused.
+
+Stream consumers (StreamQuery, StreamAction), Flows and Spans are outside: they take streams on their own terms.

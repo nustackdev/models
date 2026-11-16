@@ -40,6 +40,7 @@ DeleteReturning(coll_ref, pred)  # delete matching rows, yield the deleted ones 
 ## Composition
 
 - **As child:** accepted wherever Query OR Command is accepted. Action satisfies both contracts at once: it yields (so it fits any value-needing slot) and it mutates Context (so it fits any mutator-needing slot like a Flow body). A StreamAction yields a stream, so a *scalar* consumer must reduce it (`First`, `Collect`, ...) exactly as it would a StreamQuery - the cardinality matrix gates this uniformly, off cardinality alone.
+- **As reducer:** an Action can be the reduction itself (ActionReduction): `PutStream(store, stream)` folds the stream into one write and yields the id. See [reduction](../01-foundations/03-cardinality.md#reduction).
 - **As parent:** Action's child slots need yields. Queries, Refs, and other Actions all yield, so all are accepted. Commands and Flows yield nothing, so they're rejected - the same yield rule that governs Q and C.
 
 ## Constraints

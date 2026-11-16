@@ -21,7 +21,7 @@ Value-producing atom. Computes from operands or reads from Context. Never transf
 
 - **Q in Q.** Functional composition: child yields a value, parent consumes it.
 - **Iterator stacking.** `Filter(Map(ItemsOf(ref), x+1), x>0)` - stream lenses stacked, no intermediate materialization.
-- **Scalars over streams.** A Scalar can consume a Stream child by pulling and folding (e.g. `Collect(Filter(ItemsOf(ref), p))`, `First(stream)`). This is what bridges the otherwise-REFUSED scalar-asks-stream cell of the realization matrix.
+- **Scalars over streams.** A QueryReduction consumes a Stream child by pulling and folding (e.g. `Collect(Filter(ItemsOf(ref), p))`, `First(stream)`). The read case of [reduction](../01-foundations/03-cardinality.md#reduction), which bridges the otherwise-REFUSED scalar-asks-stream cell.
 
 ## Forms
 
