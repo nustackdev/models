@@ -21,7 +21,7 @@ Mutation is attributed via Ref-child slot annotations on parent atoms. "Contribu
 | Flow    | none               | nothing          | ≥1 mutating atom (Command or Action) + Q params   |
 | Span    | forwards body's    | forwards body's  | one body (any Nu) + auxiliary Queries             |
 
-Span is **transparent**: it wraps any Nu - Ref, Query, Command, Flow, or another Span - and yields what its body yields in the same shape and protocol. The Span atom is always a Span; parents slot-fit it by looking through to the body's yield, not by re-typing.
+Span is **transparent**: it wraps any Nu - Ref, Query, Command, Flow, or another Span - and yields what its body yields in the same shape and protocol. A Form is the one Span that takes values only. The Span atom is always a Span; parents slot-fit it by looking through to the body's yield, not by re-typing.
 
 ## Query sub-shapes
 
@@ -60,6 +60,7 @@ Span is **transparent**: it wraps any Nu - Ref, Query, Command, Flow, or another
 | --------- | ---------- | ------------------------------------ | ------------------------- |
 | Bracket   | lifecycle  | `before` / `after` / `after_failure` | `Snapshot`, `Transaction` |
 | Policy    | execution  | re-run / fall back on failure        | `Retry`, `TryCatch`       |
+| Form      | surface    | methods, a passthrough               | `Str`, `List`, `Iterator` |
 
 ## Effects
 
@@ -81,15 +82,18 @@ Span is **transparent**: it wraps any Nu - Ref, Query, Command, Flow, or another
 
 Rows are parents, columns are children. Cells: ✓ accepted, ✗ rejected.
 
-|          | Ref | ScalarQ | StreamQ | ScalarC | ScalarA | StreamA | Strategy | Control | Bracket | Policy |
-| -------- | --- | ------- | ------- | ------- | ------- | ------- | -------- | ------- | ------- | ------ |
-| Ref      | ✓   | ✓       | ✓       | ✗       | ✓       | ✓       | ✗        | ✗       | ✓       | ✓      |
-| ScalarQ  | ✓   | ✓       | ✓       | ✗       | ✓       | ✓       | ✗        | ✗       | ✓       | ✓      |
-| StreamQ  | ✓   | ✓       | ✓       | ✗       | ✓       | ✓       | ✗        | ✗       | ✓       | ✓      |
-| ScalarC  | ✓   | ✓       | ✓       | ✗       | ✓       | ✓       | ✗        | ✗       | ✓       | ✓      |
-| ScalarA  | ✓   | ✓       | ✓       | ✗       | ✓       | ✓       | ✗        | ✗       | ✓       | ✓      |
-| StreamA  | ✓   | ✓       | ✓       | ✗       | ✓       | ✓       | ✗        | ✗       | ✓       | ✓      |
-| Strategy | ✗   | ✗       | ✗       | ✓       | ✓       | ✓       | ✓        | ✓       | ✓       | ✓      |
-| Control  | ✓   | ✓       | ✓       | ✓       | ✓       | ✓       | ✓        | ✓       | ✓       | ✓      |
-| Bracket  | ✓   | ✓       | ✓       | ✓       | ✓       | ✓       | ✓        | ✓       | ✓       | ✓      |
-| Policy   | ✓   | ✓       | ✓       | ✓       | ✓       | ✓       | ✓        | ✓       | ✓       | ✓      |
+|          | Ref | ScalarQ | StreamQ | ScalarC | ScalarA | StreamA | Strategy | Control | Bracket | Policy | Form |
+| -------- | --- | ------- | ------- | ------- | ------- | ------- | -------- | ------- | ------- | ------ | ---- |
+| Ref      | ✓   | ✓       | ✓       | ✗       | ✓       | ✓       | ✗        | ✗       | ✓       | ✓      | ✓    |
+| ScalarQ  | ✓   | ✓       | ✓       | ✗       | ✓       | ✓       | ✗        | ✗       | ✓       | ✓      | ✓    |
+| StreamQ  | ✓   | ✓       | ✓       | ✗       | ✓       | ✓       | ✗        | ✗       | ✓       | ✓      | ✓    |
+| ScalarC  | ✓   | ✓       | ✓       | ✗       | ✓       | ✓       | ✗        | ✗       | ✓       | ✓      | ✓    |
+| ScalarA  | ✓   | ✓       | ✓       | ✗       | ✓       | ✓       | ✗        | ✗       | ✓       | ✓      | ✓    |
+| StreamA  | ✓   | ✓       | ✓       | ✗       | ✓       | ✓       | ✗        | ✗       | ✓       | ✓      | ✓    |
+| Strategy | ✗   | ✗       | ✗       | ✓       | ✓       | ✓       | ✓        | ✓       | ✓       | ✓      | ✓    |
+| Control  | ✓   | ✓       | ✓       | ✓       | ✓       | ✓       | ✓        | ✓       | ✓       | ✓      | ✓    |
+| Bracket  | ✓   | ✓       | ✓       | ✓       | ✓       | ✓       | ✓        | ✓       | ✓       | ✓      | ✓    |
+| Policy   | ✓   | ✓       | ✓       | ✓       | ✓       | ✓       | ✓        | ✓       | ✓       | ✓      | ✓    |
+| Form     | ✓   | ✓       | ✓       | ✗       | ✓       | ✓       | ✗        | ✗       | ✓       | ✓      | ✓    |
+
+Form sits in both the value and the work columns like Bracket and Policy: a parent looks through it to the body. Its own row is values only, so a Form over a Command or Flow is rejected.

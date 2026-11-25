@@ -55,6 +55,7 @@ WhileDo(cond_q, body_cmd)
 
 - **Subtree must contain at least one mutating atom** (Command or Action). Otherwise the whole composition is non-observable.
 - **Doesn't yield.** No Stream Flow - same reason as no Stream Command.
+- **Doesn't pull.** A Flow runs its body children, it doesn't drain them. A StreamAction body child never runs unless something pulls it.
 - **Doesn't mutate on its own.** WRITE only ever appears via Command or Action descendants.
 
 ## Why this kind

@@ -46,6 +46,7 @@ DeleteReturning(coll_ref, pred)  # delete matching rows, yield the deleted ones 
 ## Constraints
 
 - **Mutation slot may be non-Ref.** Unlike Command, an Action's WRITE position need not hold a Ref. Lacking a Ref the slot is addressless: it contributes no effect and the Action **degrades to a Query** on its surviving yield - a ScalarAction to a ScalarQuery, a StreamAction to a StreamQuery. A Ref in WRITE position is what makes an Action *be* an Action.
+- **A StreamAction runs only when pulled.** Streams are lazy: the mutation happens as items are pulled. In a Flow body nothing pulls it, so `bump >> drain()` is well-formed but `drain` never runs. Pull it to run it: `bump >> ForEachDo(drain(), handle)`. See [streams are lazy](../01-foundations/03-cardinality.md#streams-are-lazy).
 - **Must yield.** A value (ScalarAction) or a stream (StreamAction) - same as Query, that's how the dual contract holds.
 - **No Command / Flow children.** They yield nothing; Action's value-needing slots reject them.
 

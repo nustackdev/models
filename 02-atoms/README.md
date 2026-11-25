@@ -10,5 +10,5 @@ The atom kinds made concrete. Each doc deep-dives one atom kind: own mutation, a
 3. [03-command.md](03-command.md) - mutating atom: ScalarCommand and the rules around it.
 4. [04-action.md](04-action.md) - dual-citizen atom: mutates Context and yields. ScalarAction (`Pop`, `Swap`, `Create`) and StreamAction (`Drain`, `DeleteReturning`).
 5. [05-flow.md](05-flow.md) - Command-composing atom: Strategy and Control sub-shapes.
-6. [06-span.md](06-span.md) - transparent Interaction sub-kind: Bracket (`Snapshot`, `Transaction`) and Policy (`Retry`, `TryCatch`).
-7. [07-form.md](07-form.md) - typed surface over Refs and value-nodes, gated by the observability matrix.
+6. [06-span.md](06-span.md) - transparent Interaction sub-kind: Bracket (`Snapshot`, `Transaction`), Policy (`Retry`, `TryCatch`) and Form.
+7. [07-form.md](07-form.md) - the Form Span in depth: a typed surface over a yielding body, surface vs node, what lands on a Ref vs a value.
