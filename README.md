@@ -1,29 +1,18 @@
-# The interaction model
+# Models
 
-A program is an **Interaction** tree over **Refs**. Refs name locations in the world; Interactions describe what to do with them - read, write, compute, branch, iterate, compose. The tree runs against a **Context** that binds each Ref to a **Fabric** (kv, filesystem, http, browser, ...) and executes there.
+The models nustack is built on.
+
+We start from a model: a few primitives and the rules they follow. Then we implement it, and build applications on top of the implementation. A model is not tied to any code: it holds even if the code is rewritten, and anyone can implement it.
 
 ```text
-program
-├─ Parallel                                  # Flow · strategy
-│  ├─ ForeverDo                              # Flow · control
-│  │  └─ Sequential                          # Flow · strategy
-│  │     ├─ Increment(Counter.val)           # Command → Ref(WRITE)
-│  │     └─ Delay(1.0)                       # Query
-│  └─ ReactForever                           # Flow · control
-│     ├─ Counter.val.on_change               # StreamQuery
-│     └─ Set(Dashboard.count, Counter.val)   # Command → Ref(WRITE)
-└─ context
-   ├─ Counter.val      → kv fabric
-   └─ Dashboard.count  → ui fabric
+model  →  implementation  →  application
 ```
 
-The spec is language-agnostic: no host-language syntax appears in it. nu is one implementation, in Python. Others can bind the same tree to any language.
+| Model | What | Implemented in |
+| --- | --- | --- |
+| [Interaction model](interaction-model/README.md) | Programs as interactions with the world | [nu](https://github.com/nustackdev/nu) |
+| [Virtual structures](virtual-structures/README.md) (WIP) | Structures that exist only as a view over flat storage | [virtuals](https://github.com/nustackdev/virtuals) |
+| [Reflective cell model](reflective-cell-model/README.md) (WIP) | A reflective system, built from cells that can change the cells it is made of | [nucell](https://github.com/nustackdev/nucell) |
+| [softstone](softstone/README.md) (WIP) | A design language | [softstone](https://github.com/nustackdev/softstone) |
 
-## Layers
-
-- [00-abstract/](00-abstract/README.md) - high-level intro: motivation, two citizens, context.
-- [01-foundations/](01-foundations/README.md) - core distinctions: atom vs composition, mutation, cardinality, kinds.
-- [02-atoms/](02-atoms/README.md) - the kinds made concrete: Ref, Query, Command, Action, Flow, Span, Form.
-- [03-fabric/](03-fabric/README.md) - the Fabric layer: address spaces, Context, resolution protocol.
-- [04-domains/](04-domains/README.md) - optional addons on top of the core. Each is a self-contained DSL + Ref blueprints.
-- [05-meta/](05-meta/README.md) - operations on trees themselves: transformations, equivalence.
+[nuspace](https://github.com/nustackdev/nuspace), a platform for knowledge work, is the application built on all of them.
